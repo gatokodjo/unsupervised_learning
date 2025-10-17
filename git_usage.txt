@@ -1,0 +1,71 @@
+Steps to put project into github
+1. Initialize Git inside the folder (git init)--->This tells Git to start tracking changes in this directory.
+2. Add your files (git add .) --->This stages all the files in the folder.
+3. Commit your changes (git commit -m "add description") ---> This saves your files locally as the first snapshot.
+
+4. Create a new repository on GitHub
+
+Go to https://github.com/new
+
+Name it as is it (same name)
+
+Do NOT initialize with README, .gitignore, or license (since you already have a local repo).
+
+Click Create repository.
+
+
+
+5. Connect your local repo to GitHub
+
+Copy the link GitHub gives you after creation (it will look like this):
+
+git remote add origin git@github.com:username/repository_name.git
+
+or (if using HTTPS):
+
+git remote add origin https://github.com/username/repository_name.git
+
+Paste and run it in your terminal.
+
+
+
+
+6. Push everything to GitHub
+
+git branch -M main
+git push -u origin main
+
+
+
+7, Whenever you make any change in your notebook (or add new files) and want to update GitHub, 
+you only need to run these three commands inside your project folder:
+
+git add .
+git commit -m "your message describing the change"
+git push
+
+
+What each one does:
+
+1. git add .
+→ Stages all modified and new files in the folder for commit.
+(You can also specify a single file, e.g., git add my_notebook.ipynb.)
+
+2. git commit -m "your message"
+→ Saves a snapshot of your changes locally with a message (like “fixed bug in training loop” or “updated plots”).
+
+3. git push
+→ Sends your committed changes to your GitHub repository.
+
+8. If you just edited one file, you can commit only that:
+
+git add Linear_Regression.ipynb
+git commit -m "improved regression analysis"
+git push
+
+
+9. If GitHub ever rejects a push because of upstream changes, pull first:
+
+git pull origin main --allow-unrelated-histories --no-rebase
+git push
+
